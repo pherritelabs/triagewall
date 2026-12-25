@@ -392,6 +392,37 @@ class DashboardBoundaryTests(unittest.TestCase):
             },
         )
 
+    def test_demo_reasoning_opt_in_masks_addresses_and_keeps_other_text_private(self):
+        record = {
+            "src_ip": "10.2.3.4",
+            "reasoning": "10.2.3.4 asked (192.168.1.44:53), then 1.1.1.1.",
+            "human_notes": "private analyst note",
+            "raw_alert": "{}",
+        }
+        with patch.object(dashboard, "MODE", "demo"), \
+                patch.object(dashboard, "DEMO_SHOW_REASONING", True):
+            row = dashboard.row_to_dict(record)
+            self.assertEqual(
+                row["reasoning"], "10.x.x.x asked (192.168.x.x:53), then 1.1.1.1."
+            )
+            self.assertEqual(row["src_ip"], "10.x.x.x")
+            self.assertIsNone(row["human_notes"])
+            self.assertIsNone(row["raw_alert"])
+            self.assertIsNone(
+                dashboard.row_to_dict({**record, "reasoning": None})["reasoning"]
+            )
+            # Explicit IP redaction still withholds all free text.
+            with patch.object(dashboard, "API_REDACT_IPS", True):
+                self.assertIsNone(dashboard.row_to_dict(record)["reasoning"])
+
+    def test_reasoning_opt_in_does_not_weaken_redaction_outside_demo(self):
+        with patch.object(dashboard, "MODE", "local"), \
+                patch.object(dashboard, "DEMO_SHOW_REASONING", True), \
+                patch.object(dashboard, "API_REDACT_IPS", True), \
+                patch.object(dashboard, "API_IP_HASH_SECRET", b"x" * 40):
+            row = dashboard.row_to_dict({"src_ip": "10.2.3.4", "reasoning": "10.2.3.4"})
+        self.assertIsNone(row["reasoning"])
+
     def test_demo_spc_masks_ip_and_removes_note(self):
         dashboard.MODE = "demo"
         anomaly = self.client.get(

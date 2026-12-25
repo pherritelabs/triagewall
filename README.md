@@ -12,7 +12,7 @@ You decide what to do, and your alert data stays on your hardware.
 
 [![Try Live Demo](docs/assets/try-live-demo.svg)](https://demo.triagewall.io/)
 
-[Download the offline demo](https://github.com/pherritelabs/triagewall/raw/refs/heads/main/demo/index.html) · [Run locally](#run-locally-with-docker-and-ollama) · [Deploy with your sensors](docs/operations.md) · [Documentation](#documentation)
+[Download the offline demo](https://github.com/pherritelabs/triagewall/raw/refs/heads/main/demo/index.html) · [Guided setup](#guided-setup) · [Analyze an EVE file](https://triagewall.io/tools/alert-analyzer/) · [Deploy with your sensors](docs/operations.md) · [Documentation](#documentation)
 
 [![Release](https://img.shields.io/github/v/release/pherritelabs/triagewall?display_name=tag&sort=semver)](https://github.com/pherritelabs/triagewall/releases/latest)
 [![Regression CI](https://github.com/pherritelabs/triagewall/actions/workflows/regression.yml/badge.svg)](https://github.com/pherritelabs/triagewall/actions/workflows/regression.yml)
@@ -20,6 +20,31 @@ You decide what to do, and your alert data stays on your hardware.
 [![License](https://img.shields.io/github/license/pherritelabs/triagewall)](LICENSE)
 
 [![Interactive demo showing a synthetic day of alert decisions and a featured SSH investigation](docs/assets/browser-demo.png)](https://demo.triagewall.io/)
+
+## Guided setup
+
+From a fresh checkout, run the installer with Python 3.9 or newer. No Python packages or manual `.env` edits are needed.
+
+```bash
+git clone https://github.com/pherritelabs/triagewall.git
+cd triagewall
+python3 scripts/setup.py
+```
+
+| Choose | What you get | Requirements |
+| --- | --- | --- |
+| **1 · Synthetic alerts** | Run the full pipeline with bundled fixtures and a read-only dashboard | Local Docker Compose and a reachable Ollama model |
+| **2 · Live Suricata** | Read a dedicated log directory and store decisions separately | Same as above, plus `eve.json` and your network ranges |
+| **3 · Offline demo** | Explore a simulated investigation immediately | A modern browser |
+
+For the installed modes, review the settings before startup. The installer checks
+the model from Docker and opens a localhost-only dashboard. Follow **Your first
+investigation** to open the queue, inspect an alert and read its reasoning.
+Reopen the guide anytime from **Overview**.
+
+[Setup and troubleshooting](docs/setup.md) · [Manual Docker setup](#run-locally-with-docker-and-ollama) · [Add Wazuh](docs/wazuh-integration.md)
+
+Have a Suricata log already? [Analyze alert noise in your browser](https://triagewall.io/tools/alert-analyzer/) without uploading the file.
 
 ## Try an investigation
 
@@ -72,7 +97,7 @@ numbers as guarantees for every network or model.
 
 ## Run locally with Docker and Ollama
 
-Use this path to run the actual pipeline on bundled fixtures. Allow extra time
+These manual steps are an alternative to guided setup. Use a separate checkout and data directory. Allow extra time
 for the first model download. For a quick look at the interface, use the
 [offline browser demo](#try-an-investigation).
 
@@ -188,6 +213,7 @@ and known limitations.
 
 ## Documentation
 
+- [Guided installation and first investigation](docs/setup.md)
 - [Browser demo, local build and static hosting](demo/README.md)
 - [Operations and deployment](docs/operations.md)
 - [Wazuh integration](docs/wazuh-integration.md)

@@ -153,6 +153,7 @@ function initializeView() {
   });
   document.title = `${titles[currentView]} — Triagewall`;
   document.body.classList.remove("view-loading");
+  window.updateInvestigationGuide?.(currentView, "route");
   // Every route transition funnels through here, so cancelling the pending
   // queue reload here covers direct navigation, keyboard shortcuts, related
   // alert links and popstate alike. Only the scheduled reload is dropped; the
@@ -530,6 +531,7 @@ async function load({ refreshDetail = true } = {}) {
     const statsData = await statsResponse.json();
     mode = statsData.mode;
     renderStats(statsData.stats);
+    window.updateInvestigationGuide?.("overview", "stats", statsData.stats.total === 0);
     document.getElementById("demoBanner").classList.toggle("hidden", mode !== "demo");
   } catch (error) {
     showToast(error.message, true);
@@ -732,6 +734,7 @@ function renderVerdicts(list) {
   const selectedEventId = Number(currentVerdicts[focusedIndex]?.id ?? NaN);
 
   currentVerdicts = Array.isArray(list) ? list : [];
+  window.updateInvestigationGuide?.("triage", "queue", !currentVerdicts.length);
 
   // DOM focus wins when it is genuinely in the list; otherwise the J/K
   // selection is followed. Either way the alert is tracked by id, so Enter,
@@ -1211,6 +1214,7 @@ async function loadDetail(eventId, navigation = beginDetailNavigation()) {
     mode = data.mode;
     document.getElementById("demoBanner").classList.toggle("hidden", mode !== "demo");
     renderDetail(data.verdict);
+    window.updateInvestigationGuide?.("detail", "alert");
   } catch (error) {
     if (!detailRequestIsCurrent(generation, eventId)) return;
     activeInvestigation = null;

@@ -18,6 +18,9 @@ def replace_once(text, old, new):
 
 def build():
     html = (STATIC / "index.html").read_text(encoding="utf-8")
+    # The installed console's first-run guide is separate from the offline case.
+    html = re.sub(r"      <!-- guide-start -->.*?<!-- guide-end -->\n\n", "", html, flags=re.S)
+    html = re.sub(r'^.*(?:/static/onboarding.css|id="guideStart").*\n', "", html, flags=re.M)
     # Skip the whole credential/editor view, including its forms and script.
     start = html.index('<section class="view-panel configuration-page"')
     end = html.index('<section class="view-panel detail-page"', start)
@@ -46,6 +49,7 @@ def build():
 
         ''' + hero)
     dashboard = (STATIC / "dashboard.js").read_text(encoding="utf-8")
+    dashboard = re.sub(r"^ +window\.updateInvestigationGuide.*\n", "", dashboard, flags=re.M)
     dashboard = replace_once(dashboard, 'href="/triage/', 'href="#/triage/')
     dashboard = replace_once(dashboard, 'setAttribute("href", `/triage', 'setAttribute("href", `#/triage')
     dashboard = dashboard.replace("Live · ", "Snapshot · ").replace("live queue refresh paused", "snapshot")

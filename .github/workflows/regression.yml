@@ -71,6 +71,12 @@ jobs:
       - name: Run dashboard browser regressions
         run: node --test tests/test_dashboard_polling.js tests/test_configuration_editor.js
 
+      - name: Verify offline demo and documentation
+        run: |
+          node --test tests/test_static_demo.js
+          python scripts/build_demo.py --check
+          python -m unittest tests.test_release_docs
+
       - name: Compile Python sources
         run: python -m compileall -q triagewall tests scripts
 

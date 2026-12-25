@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="172" height="44" viewBox="0 0 172 44" role="img" aria-label="Try Live Demo">
+  <rect width="172" height="44" rx="8" fill="#b5abfc"/>
+  <path fill="#151626" d="M19 15v14l11-7z"/>
+  <text x="41" y="27" fill="#151626" font-family="Arial, sans-serif" font-weight="bold" font-size="16">Try Live Demo</text>
+</svg>

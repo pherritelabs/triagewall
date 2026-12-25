@@ -4,7 +4,7 @@ All notable changes to TriageWall are documented in this file.
 
 ## Unreleased
 
-## [v0.4](https://github.com/aaronphifer/triagewall/releases/tag/v0.4) - 2026-08-19
+## [v0.4](https://github.com/pherritelabs/triagewall/releases/tag/v0.4) - 2026-08-19
 
 ### Added
 
@@ -70,7 +70,7 @@ All notable changes to TriageWall are documented in this file.
 5. Queue search examines a disclosed retained window and returns an opaque
    window identity for stable pagination and investigation navigation.
 
-## [v0.3](https://github.com/aaronphifer/triagewall/releases/tag/v0.3) - 2026-08-09
+## [v0.3](https://github.com/pherritelabs/triagewall/releases/tag/v0.3) - 2026-08-09
 
 ### Added
 

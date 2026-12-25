@@ -23,7 +23,7 @@ def section_after(document: str, heading: str) -> str:
 def v04_release_state_is_valid(changelog: str, evidence_exists: bool) -> bool:
     released = bool(
         re.search(
-            r"^## \[v0\.4\]\(https://github\.com/aaronphifer/triagewall/"
+            r"^## \[v0\.4\]\(https://github\.com/pherritelabs/triagewall/"
             r"releases/tag/v0\.4\) - \d{4}-\d{2}-\d{2}$",
             changelog,
             re.MULTILINE,
@@ -59,7 +59,7 @@ def persisted_verdict_counts(section: str) -> dict:
 class ReleaseDocumentationTests(unittest.TestCase):
     def test_demo_pulls_default_model_before_starting_stack(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        demo = readme.split("## Five-minute demo", 1)[1].split("\n## ", 1)[0]
+        demo = readme.split("## Run locally with Docker and Ollama", 1)[1].split("\n## ", 1)[0]
         model_pull = (
             "ollama pull "
             "hf.co/gabriellarson/Foundation-Sec-8B-Instruct-GGUF:Q5_K_M"
@@ -79,7 +79,7 @@ class ReleaseDocumentationTests(unittest.TestCase):
 
     def test_v04_release_document_state_matrix(self):
         released = (
-            "## [v0.4](https://github.com/aaronphifer/triagewall/"
+            "## [v0.4](https://github.com/pherritelabs/triagewall/"
             "releases/tag/v0.4) - 2026-08-18"
         )
         unreleased = "## Unreleased"

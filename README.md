@@ -10,18 +10,20 @@ TriageWall groups network and host evidence in a self-hosted investigation queue
 Your rules handle familiar noise. A local Ollama model reviews the rest.
 You decide what to do, and your alert data stays on your hardware.
 
-**[Download the interactive demo](https://github.com/pherritelabs/triagewall/raw/refs/heads/main/demo/index.html)** · [Run locally](#run-locally-with-docker-and-ollama) · [Deploy with your sensors](docs/operations.md) · [Documentation](#documentation)
+[![Try Live Demo](docs/assets/try-live-demo.svg)](https://demo.triagewall.io/)
+
+[Download the offline demo](https://github.com/pherritelabs/triagewall/raw/refs/heads/main/demo/index.html) · [Run locally](#run-locally-with-docker-and-ollama) · [Deploy with your sensors](docs/operations.md) · [Documentation](#documentation)
 
 [![Release](https://img.shields.io/github/v/release/pherritelabs/triagewall?display_name=tag&sort=semver)](https://github.com/pherritelabs/triagewall/releases/latest)
 [![Regression CI](https://github.com/pherritelabs/triagewall/actions/workflows/regression.yml/badge.svg)](https://github.com/pherritelabs/triagewall/actions/workflows/regression.yml)
 [![CodeQL](https://github.com/pherritelabs/triagewall/actions/workflows/codeql.yml/badge.svg)](https://github.com/pherritelabs/triagewall/actions/workflows/codeql.yml)
 [![License](https://img.shields.io/github/license/pherritelabs/triagewall)](LICENSE)
 
-[![Interactive demo showing a synthetic day of alert decisions and a featured SSH investigation](docs/assets/browser-demo.png)](https://github.com/pherritelabs/triagewall/raw/refs/heads/main/demo/index.html)
+[![Interactive demo showing a synthetic day of alert decisions and a featured SSH investigation](docs/assets/browser-demo.png)](https://demo.triagewall.io/)
 
 ## Try an investigation
 
-Open the downloaded HTML file in your browser. From a checkout, open
+[Launch the demo](https://demo.triagewall.io/) or open the downloaded HTML file in your browser. From a checkout, open
 [`demo/index.html`](demo/index.html) directly. No account, installation, GPU or internet connection is required once you have the file.
 
 1. Select **Investigate login**. Wazuh recorded a successful SSH login after several failures.

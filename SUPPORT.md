@@ -7,9 +7,9 @@ release behavior.
 ## Where to ask
 
 - **Questions and setup help:** use
-  [GitHub Discussions](https://github.com/aaronphifer/triagewall/discussions).
+  [GitHub Discussions](https://github.com/pherritelabs/triagewall/discussions).
 - **Reproducible bugs:** use the structured
-  [bug-report form](https://github.com/aaronphifer/triagewall/issues/new/choose).
+  [bug-report form](https://github.com/pherritelabs/triagewall/issues/new/choose).
 - **Focused feature requests:** check the [roadmap](ROADMAP.md), then use the
   feature-request form.
 - **Security vulnerabilities:** follow [SECURITY.md](SECURITY.md) and report

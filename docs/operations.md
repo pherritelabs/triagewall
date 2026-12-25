@@ -34,7 +34,7 @@ ollama pull hf.co/gabriellarson/Foundation-Sec-8B-Instruct-GGUF:Q5_K_M
 ## First deployment
 
 ```bash
-git clone https://github.com/aaronphifer/triagewall.git
+git clone https://github.com/pherritelabs/triagewall.git
 cd triagewall
 cp .env.example .env
 ```

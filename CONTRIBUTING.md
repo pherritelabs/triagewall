@@ -23,7 +23,7 @@ installation.
 TriageWall targets Python 3.11+. The current development environment runs on Debian Trixie with Python 3.13.
 
 ```bash
-git clone https://github.com/aaronphifer/triagewall.git
+git clone https://github.com/pherritelabs/triagewall.git
 cd triagewall
 python3 -m venv .venv
 source .venv/bin/activate

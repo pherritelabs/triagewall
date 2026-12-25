@@ -85,7 +85,7 @@ The operational and release gates below are complete: the gold-set baseline is
 calibrated and the calibrated gate passes, and all five required release-evidence
 scenarios are recorded in
 [docs/release-evidence-v0.3.md](docs/release-evidence-v0.3.md). v0.3 was
-[released on August 9, 2026](https://github.com/aaronphifer/triagewall/releases/tag/v0.3).
+[released on August 9, 2026](https://github.com/pherritelabs/triagewall/releases/tag/v0.3).
 Adversarial probing is explicitly out of v0.3 scope; see
 [Adversarial probing (post-v0.3)](#adversarial-probing-post-v03).
 

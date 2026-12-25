@@ -1,0 +1,46 @@
+#demoBanner {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: var(--text);
+  background: var(--blue-soft);
+  border: 1px solid var(--line-strong);
+}
+#demoBanner a { color: var(--blue); margin-left: auto; }
+.case-link {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  color: var(--text-strong);
+  padding: 16px 20px;
+  background: var(--surface);
+  border: 1px solid var(--line-strong);
+  border-left: 3px solid var(--amber);
+  border-radius: 10px;
+  text-decoration: none;
+}
+.case-link:hover { background: var(--surface-raised); }
+.case-link span { color: var(--muted); font-size: 13px; }
+.case-link b { margin-left: auto; color: var(--blue); font-weight: 600; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
+@media (max-width: 640px) {
+  #demoBanner { flex-direction: row; align-items: center; }
+  #demoBanner a, .case-link b { margin-left: 0; }
+  .case-link { padding: 12px; gap: 6px; }
+}
+.case-link { margin: 16px 24px 0; }
+.case-link + .prefilter-hero { margin-top: 12px; }
+.nav-count { padding-left: 5px; }
+@media (max-width: 620px) {
+  #demoBanner, .case-link, .prefilter-hero, .metric-grid, .overview-grid,
+  .integrity-grid, .integrity-lower, .signal-panel { margin-inline: 0; }
+  .view-header { padding-inline: 0; }
+  .metric-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .metric-card { min-width: 0; }
+  .metric-card:nth-child(-n+2) { border-bottom: 1px solid var(--line) !important; }
+  .side-nav { gap: 0; }
+}

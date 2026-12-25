@@ -13,6 +13,7 @@ from __future__ import annotations
 import ipaddress
 import json
 import os
+import re
 import sqlite3
 from contextlib import asynccontextmanager, contextmanager
 from pathlib import Path
@@ -105,6 +106,12 @@ TRUSTED_HOSTS = {
 API_REDACT_IPS = parse_boolean(
     os.environ.get("TRIAGEWALL_API_REDACT_IPS", "false"),
     "TRIAGEWALL_API_REDACT_IPS",
+)
+# Demo mode withholds reasoning because it can repeat private context. Guided
+# setup opts in for its isolated project, which only holds bundled fixtures.
+DEMO_SHOW_REASONING = parse_boolean(
+    os.environ.get("TRIAGEWALL_DEMO_SHOW_REASONING", "false"),
+    "TRIAGEWALL_DEMO_SHOW_REASONING",
 )
 # The dashboard write cookie is same-origin CSRF resistance for the built-in
 # UI, not user authentication. Set this when the dashboard is served over
@@ -217,6 +224,13 @@ def mask_ip(ip):
     return ip
 
 
+def demo_reasoning(text):
+    """Return opted-in demo reasoning with the same address masking as the row."""
+    if not text or not DEMO_SHOW_REASONING or API_REDACT_IPS:
+        return None
+    return re.sub(r"\b\d{1,3}(?:\.\d{1,3}){3}\b", lambda match: mask_ip(match[0]), text)
+
+
 def row_to_dict(row):
     d = dict(row)
     src_asset_json = d.pop("src_asset_json", None)
@@ -259,7 +273,7 @@ def row_to_dict(row):
         d["src_ip"] = mask_ip(d.get("src_ip"))
         d["dest_ip"] = mask_ip(d.get("dest_ip"))
         d["raw_alert"] = None
-        d["reasoning"] = None
+        d["reasoning"] = demo_reasoning(d.get("reasoning"))
         d["human_notes"] = None
         d["asset_context"] = {"source": None, "destination": None}
         d["sensor_context"] = {

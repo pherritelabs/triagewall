@@ -92,6 +92,9 @@ class SetupTests(unittest.TestCase):
                 self.assertEqual(dashboard["ports"][0]["host_ip"], "127.0.0.1")
                 self.assertEqual(str(dashboard["ports"][0]["published"]), "8912")
                 self.assertEqual(dashboard["environment"]["MODE"], "")
+                # Only bundled synthetic alerts may show reasoning in demo mode.
+                self.assertEqual(dashboard["environment"].get("TRIAGEWALL_DEMO_SHOW_REASONING"),
+                                 "true" if mode == "demo" else None)
                 self.assertNotIn("private", json.dumps(parsed))
                 ingest = parsed["services"]["ingest"]
                 self.assertEqual(ingest["environment"]["DEMO_MODE"], str(mode == "demo").lower())

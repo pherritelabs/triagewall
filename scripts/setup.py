@@ -148,6 +148,9 @@ def render(mode, data, sensor, port, host, model, subnets):
         for service in services.values():
             service["user"] = f"{os.getuid()}:{os.getgid()}"
     services["dashboard"]["ports"] = [f"127.0.0.1:{port}:{port}"]
+    if mode == "demo":
+        # Safe only because this project processes nothing but bundled fixtures.
+        services["dashboard"]["environment"]["TRIAGEWALL_DEMO_SHOW_REASONING"] = "true"
     ingest = services["ingest"]
     ingest["extra_hosts"] = [GATEWAY]
     ingest["volumes"] = [v for v in ingest["volumes"] if v["target"] != "/var/log/suricata"]

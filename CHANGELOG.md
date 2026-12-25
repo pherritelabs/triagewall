@@ -4,6 +4,48 @@ All notable changes to TriageWall are documented in this file.
 
 ## Unreleased
 
+### Added
+
+- Guided setup: `python3 scripts/setup.py` starts bundled synthetic alerts, a
+  live Suricata directory, or the offline demo. It needs Python 3.9 or newer
+  and no Python packages. The Docker modes check that the chosen Ollama model
+  is installed, show every setting for confirmation, and keep each source in
+  its own Compose project and private data directory under `.triagewall/`.
+  `status`, `logs`, `stop`, and `start` manage those projects. See
+  [guided setup](docs/setup.md).
+- A dismissible first-investigation guide on the installed dashboard that opens
+  the queue, inspects an alert, and shows its reasoning. It submits no feedback
+  and can be reopened from Overview.
+- A read-only [browser demo](https://demo.triagewall.io/) built from the
+  dashboard with synthetic data. The same single HTML file works offline from
+  `demo/index.html`, and CI checks that it stays current.
+
+### Changed
+
+- The guided synthetic demo shows the recorded reasoning for its bundled
+  alerts, with `10.x` and `192.168.x` addresses masked. Other demo deployments
+  still withhold reasoning, and IP redaction always does.
+- The README leads with the browser demo and guided setup. Manual Docker setup
+  remains documented as an alternative.
+
+### Security
+
+- Guided projects publish the dashboard on IPv4 loopback only, mount the
+  Suricata directory read-only, and ignore the checkout's `.env` and Compose
+  overrides.
+- Docker build contexts now exclude guided-setup state, `.env.*` files,
+  databases, backups, EVE logs, and private asset inventories.
+- The CI dependency lock uses `certifi` 2026.10.19 to address
+  [GHSA-6q48-6c7w-9gw2](https://github.com/advisories/GHSA-6q48-6c7w-9gw2).
+  This affects the test workflow, not deployed services.
+
+### Migration notes
+
+1. Existing deployments need no database or `.env` changes. Guided setup does
+   not manage or upgrade them; keep using their original Compose files.
+2. Rebuild and restart the dashboard service to get the first-investigation
+   guide. Alert decisions and ingest behavior are unchanged.
+
 ## [v0.4](https://github.com/pherritelabs/triagewall/releases/tag/v0.4) - 2026-08-19
 
 ### Added

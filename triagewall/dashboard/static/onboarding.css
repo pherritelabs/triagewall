@@ -1,0 +1,67 @@
+#investigationGuide {
+  padding: 18px 24px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line-strong);
+  box-shadow: inset 3px 0 var(--blue);
+}
+.guide-head, .guide-next, #investigationGuide ol, #investigationGuide li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.guide-head { flex-wrap: wrap; gap: 4px 12px; }
+#guideTitle { margin: 0; color: var(--text-strong); font-size: 17px; font-weight: 600; }
+#guideProgress { color: var(--muted); font: 12px var(--mono); }
+#guideDismiss, #guideAction {
+  cursor: pointer;
+  min-height: 36px;
+  font-size: 13px;
+  border: 0;
+  border-radius: 7px;
+}
+#guideDismiss { margin-left: auto; background: transparent; color: var(--blue); }
+#guideDismiss:hover { text-decoration: underline; }
+#investigationGuide ol {
+  margin: 10px 0 14px;
+  padding: 0;
+  list-style: none;
+  max-width: 700px;
+}
+#investigationGuide li { flex: auto; font-size: 13px; color: var(--muted); gap: 8px; }
+#investigationGuide li:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line-strong);
+}
+#investigationGuide li span {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font: 12px var(--mono);
+}
+#investigationGuide [aria-current] { color: var(--text-strong); font-weight: 600; }
+#investigationGuide [aria-current] span, #guideAction { background: var(--blue); color: var(--sidebar); }
+#investigationGuide li.complete span { background: var(--green-soft); color: var(--green); border-color: currentColor; }
+.guide-next { justify-content: space-between; max-width: 840px; }
+#guideHint { margin: 0; max-width: 75ch; font-size: 13px; color: var(--text); }
+#guideAction { padding: 0 16px; font-weight: 600; flex: none; }
+#guideAction:hover { background: var(--text-strong); }
+#guideStart { font: 12px var(--sans); color: var(--blue); margin-left: auto; }
+#investigationGuide button:focus-visible, #guideStart:focus-visible, .analysis-reasoning:focus {
+  outline: 2px solid var(--blue);
+  outline-offset: 4px;
+}
+@media (max-width: 760px) {
+  #investigationGuide { padding: 12px 16px 16px; }
+  #guideProgress { order: 3; width: 100%; }
+  #investigationGuide ol { align-items: flex-start; gap: 6px; }
+  #investigationGuide li { flex: 1; flex-direction: column; text-align: center; font-size: 12px; gap: 5px; }
+  #investigationGuide li::after { display: none; }
+  .guide-next { flex-direction: column; align-items: stretch; }
+  #guideAction { min-height: 42px; }
+  #guideStart { margin: 0; min-height: 36px; }
+}

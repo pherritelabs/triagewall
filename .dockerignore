@@ -12,3 +12,13 @@ eve.json
 __pycache__/
 .env
 
+# Guided setup and private operator state
+.triagewall/
+.env.*
+backups/
+.venv/
+venv/
+**/*.db
+**/*.db-*
+**/eve.json*
+**/assets.json

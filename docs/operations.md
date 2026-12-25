@@ -4,6 +4,8 @@ This guide contains the detailed installation, migration, storage, retention,
 model-selection, tuning, and network-visibility material summarized in the
 [project README](../README.md).
 
+For a new local installation, start with [guided setup](setup.md). It keeps demo and live data separate and publishes the dashboard on localhost. The manual steps below cover standard Compose deployments and existing installations.
+
 ## Prerequisites
 
 - **Docker Engine 20.10+** ([install guide](https://docs.docker.com/engine/install/))

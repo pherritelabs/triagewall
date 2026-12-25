@@ -37,3 +37,6 @@ position.json
 **/position.json
 triage.db
 results/
+
+# Guided setup settings and isolated databases
+.triagewall/

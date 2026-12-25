@@ -57,6 +57,7 @@ jobs:
           tests.test_retention_cycle
           tests.test_runtime_dependencies
           tests.test_security_regressions
+          tests.test_setup
           tests.test_timestamps
           tests.test_wazuh_ingest
 
@@ -73,7 +74,7 @@ jobs:
 
       - name: Verify offline demo and documentation
         run: |
-          node --test tests/test_static_demo.js
+          node --test tests/test_static_demo.js tests/test_onboarding.js
           python scripts/build_demo.py --check
           python -m unittest tests.test_release_docs
 
